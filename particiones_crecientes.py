@@ -10,15 +10,14 @@ def particiones_crecientes(xs: list[int]) -> list[list[int]]:
     """
     if xs == []:
         return []
-    res: list[list[int]] = []
     elem: list[int] = [xs[0]]
+    res: list[list[int]] = [elem]
     i = 1
     while i < len(xs):
         if xs[i] > xs[i - 1]:
             elem.append(xs[i])
         else:
-            res.append(elem)
             elem = [xs[i]]
+            res.append(elem)
         i += 1
-    res.append(elem)
     return res
