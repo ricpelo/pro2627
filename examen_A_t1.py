@@ -24,16 +24,13 @@ def clasificar_notas(estudiantes: list[tuple[str, float]]) -> list[tuple[str, li
     [('Susp', ['Luis', 'Pedro']), ('Aprob', ['Marta']), ('Sob', ['Ana', 'Juan'])]
     """
     susp, aprob, sob = [], [], []
-    i = 0
-    while i < len(estudiantes):
-        nombre, nota = estudiantes[i]
+    for nombre, nota in estudiantes:
         if nota < 5.0:
             susp.append(nombre)
         elif nota < 9.0:
             aprob.append(nombre)
         else:
             sob.append(nombre)
-        i += 1
     return [('Susp', susp), ('Aprob', aprob), ('Sob', sob)]
 
 

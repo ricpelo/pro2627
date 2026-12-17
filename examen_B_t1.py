@@ -9,9 +9,7 @@ def evaluar_posfija(expresion: str) -> int:
     """
     pila: list[int|str] = []
     exp: list[str] = expresion.split()
-    i = 0
-    while i < len(exp):
-        token = exp[i]
+    for token in exp:
         if token in ('+', '-', '*'):
             op1, op2 = pila.pop(), pila.pop()
             match token:
@@ -24,7 +22,6 @@ def evaluar_posfija(expresion: str) -> int:
         else:
             res = int(token)
         pila.append(res)
-        i += 1
     return pila[-1]
 
 

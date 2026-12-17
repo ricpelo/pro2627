@@ -17,3 +17,10 @@ if cuantos == 2:
     print("Es primo")
 else:
     print("Es compuesto")
+
+
+def divisores(n):
+    return filter(lambda x: n % x == 0, range(1, n + 1))
+
+def primo(n):
+    return sum(map(lambda x: 1, divisores(n))) == 2
